@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CashPilot AI — Your AI Co-Pilot for Business Finance</title>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #05080F;
+  --ink2:   #0A0E18;
+  --ink3:   #111827;
+  --ink4:   #1A2235;
+  --blue:   #2563EB;
+  --blue2:  #3B82F6;
+  --blue3:  #60A5FA;
+  --cyan:   #06B6D4;
+  --cyan2:  #22D3EE;
+  --gold:   #F59E0B;
+  --gold2:  #FCD34D;
+  --green:  #10B981;
+  --wa:     #25D366;
+  --text:   #F0F4FF;
+  --muted:  rgba(240,244,255,0.48);
+  --border: rgba(240,244,255,0.08);
+  --glass:  rgba(240,244,255,0.04);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Instrument Sans',sans-serif;
+  background:var(--ink);color:var(--text);
+  overflow-x:hidden;
+}
+
+/* scrollbar */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px}
+
+/* ── STARFIELD ── */
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{
+  position:absolute;border-radius:50%;
+  background:white;animation:twinkle var(--d,3s) ease-in-out infinite var(--dl,0s);
+}
+@keyframes twinkle{0%,100%{opacity:var(--a,.3);transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
+
+/* ── GRID OVERLAY ── */
+.grid-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(37,99,235,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(37,99,235,.04) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,black,transparent);
+}
+
+/* ════════ NAV ════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:66px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 40px;
+  background:rgba(5,8,15,.8);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--muted);font-size:14px;font-weight:500;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-r{display:flex;gap:10px;align-items:center}
+.btn-ghost{
+  background:transparent;color:var(--text);
+  border:1px solid var(--border);
+  padding:8px 18px;border-radius:8px;
+  font-size:13px;font-weight:600;cursor:pointer;
+  font-family:'Instrument Sans',sans-serif;transition:all .2s;
+}
+.btn-ghost:hover{border-color:var(--blue3);color:var(--blue3)}
+.btn-solid{
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  color:white;border:none;
+  padding:9px 22px;border-radius:8px;
+  font-size:13px;font-weight:700;cursor:pointer;
+  font-family:'Instrument Sans',sans-serif;transition:all .2s;
+  box-shadow:0 0 20px rgba(37,99,235,.35);
+}
+.btn-solid:hover{transform:translateY(-1px);box-shadow:0 0 32px rgba(37,99,235,.5)}
+
+/* ════════ LOGO SVG ════════ */
+/* Inline SVG logo shown in nav, footer, modal */
+
+/* ════════ HERO ════════ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;
+  text-align:center;padding:130px 24px 90px;
+  position:relative;overflow:hidden;
+}
+.hero-orb{
+  position:absolute;top:-300px;left:50%;
+  transform:translateX(-50%);
+  width:1000px;height:1000px;
+  background:radial-gradient(circle,rgba(37,99,235,.14) 0%,rgba(6,182,212,.06) 40%,transparent 70%);
+  pointer-events:none;animation:orb 8s ease-in-out infinite;
+}
+@keyframes orb{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.2);
+  color:var(--cyan2);padding:7px 18px;border-radius:6px;
+  font-size:12px;font-weight:600;margin-bottom:32px;
+  letter-spacing:.8px;text-transform:uppercase;
+  animation:up .6s ease .1s both;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.hero-h1{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:clamp(46px,8vw,96px);
+  font-weight:900;line-height:1;
+  letter-spacing:-3px;margin-bottom:8px;
+  animation:up .7s ease .2s both;
+}
+.hero-h1 .word-cash{color:var(--text)}
+.hero-h1 .word-pilot{
+  background:linear-gradient(135deg,var(--blue2),var(--cyan2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-h1 .word-ai{
+  color:var(--gold);font-size:.65em;vertical-align:super;
+  -webkit-text-fill-color:var(--gold);
+}
+
+.hero-tagline{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:clamp(16px,2vw,22px);
+  font-weight:500;color:var(--muted);
+  letter-spacing:-.3px;margin-bottom:20px;
+  animation:up .7s ease .3s both;
+}
+.hero-sub{
+  font-size:17px;color:var(--muted);max-width:500px;
+  line-height:1.7;font-weight:400;margin:0 auto 44px;
+  animation:up .7s ease .4s both;
+}
+.hero-ctas{
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  animation:up .6s ease .55s both;margin-bottom:60px;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  color:white;border:none;
+  padding:16px 38px;border-radius:10px;
+  font-size:16px;font-weight:700;cursor:pointer;
+  font-family:'Instrument Sans',sans-serif;
+  transition:all .25s;display:inline-flex;align-items:center;gap:9px;
+  box-shadow:0 0 32px rgba(37,99,235,.4);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 48px rgba(37,99,235,.6)}
+.btn-outline{
+  background:var(--glass);color:var(--text);
+  border:1px solid var(--border);
+  padding:16px 32px;border-radius:10px;
+  font-size:16px;font-weight:500;cursor:pointer;
+  font-family:'Instrument Sans',sans-serif;transition:all .25s;
+  backdrop-filter:blur(8px);
+}
+.btn-outline:hover{border-color:rgba(240,244,255,.18);background:rgba(240,244,255,.06)}
+
+.hero-proof{
+  display:flex;align-items:center;gap:14px;
+  animation:up .5s ease .7s both;
+}
+.avs{display:flex}
+.av{
+  width:34px;height:34px;border-radius:50%;
+  border:2px solid var(--ink);background:var(--ink3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;margin-left:-9px;
+}
+.av:first-child{margin-left:0}
+.proof-t{font-size:13px;color:var(--muted)}
+.proof-t strong{color:var(--text)}
+
+/* ── COCKPIT WIDGET ── */
+.cockpit{
+  margin-top:72px;
+  background:var(--ink2);
+  border:1px solid var(--border);
+  border-radius:20px;padding:24px 28px;
+  max-width:720px;width:100%;
+  box-shadow:0 0 0 1px rgba(37,99,235,.12),0 32px 80px rgba(0,0,0,.5);
+  position:relative;overflow:hidden;
+  animation:up .7s ease .5s both;
+}
+.cockpit::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),transparent);
+}
+.cockpit-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;
+}
+.cockpit-title{font-family:'Cabinet Grotesk',sans-serif;font-size:15px;font-weight:700;letter-spacing:-.2px}
+.cockpit-live{
+  display:flex;align-items:center;gap:6px;
+  font-size:11px;color:var(--green);font-weight:600;
+  background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);
+  padding:4px 10px;border-radius:20px;
+}
+.cockpit-live span{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.metric{background:var(--ink3);border-radius:12px;padding:14px;text-align:center;border:1px solid var(--border)}
+.metric-val{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:20px;font-weight:800;letter-spacing:-.5px;margin-bottom:3px;
+}
+.metric-val.up{color:var(--green)}
+.metric-val.blue{color:var(--blue3)}
+.metric-label{font-size:11px;color:var(--muted);font-weight:500}
+.sparkline{display:flex;gap:4px;align-items:flex-end;height:40px;justify-content:center}
+.spark{width:18px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--blue),rgba(37,99,235,.2));transition:height 1s}
+.spark.hi{background:linear-gradient(180deg,var(--cyan),rgba(6,182,212,.2))}
+
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ════════ TICKER ════════ */
+.ticker{
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  padding:11px 0;overflow:hidden;white-space:nowrap;
+  border-top:1px solid rgba(255,255,255,.1);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.ticker-track{display:inline-flex;animation:tick 24s linear infinite}
+.tick-item{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:0 28px;font-family:'Cabinet Grotesk',sans-serif;
+  font-size:13px;font-weight:700;color:white;letter-spacing:.3px;
+}
+.tick-sep{opacity:.4;font-size:16px}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ════════ SECTIONS ════════ */
+section{padding:100px 24px;position:relative}
+.wrap{max-width:1080px;margin:0 auto}
+.eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--cyan2);
+  margin-bottom:14px;text-align:center;
+}
+.s-title{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:clamp(30px,4.5vw,56px);
+  font-weight:900;letter-spacing:-2px;
+  line-height:1.05;text-align:center;margin-bottom:14px;
+}
+.s-title em{font-style:normal;background:linear-gradient(135deg,var(--blue2),var(--cyan2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.s-sub{
+  text-align:center;color:var(--muted);
+  font-size:17px;font-weight:400;line-height:1.65;
+  max-width:480px;margin:0 auto 60px;
+}
+
+/* ════════ HOW IT WORKS ════════ */
+#how{background:var(--ink2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border-radius:18px;overflow:hidden;background:var(--border)}
+.step{background:var(--ink2);padding:44px 36px;transition:background .2s;position:relative}
+.step:hover{background:var(--ink3)}
+.step-num{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:80px;font-weight:900;
+  color:rgba(37,99,235,.1);line-height:1;margin-bottom:16px;
+}
+.step-icon{
+  width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(37,99,235,.15),rgba(6,182,212,.15));
+  border:1px solid rgba(37,99,235,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:16px;
+}
+.step h3{font-family:'Cabinet Grotesk',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.4px;margin-bottom:9px}
+.step p{font-size:14px;color:var(--muted);line-height:1.6}
+.step::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  transform:scaleX(0);transition:transform .3s;
+}
+.step:hover::after{transform:scaleX(1)}
+
+/* ════════ DEMO ════════ */
+#demo-s{background:var(--ink)}
+.demo-layout{display:flex;gap:72px;align-items:center;max-width:1080px;margin:0 auto}
+.demo-l{flex:1;min-width:0}
+.demo-r{flex-shrink:0}
+.demo-h{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:clamp(28px,3.5vw,48px);
+  font-weight:900;letter-spacing:-1.5px;
+  line-height:1.08;margin-bottom:18px;
+}
+.demo-h em{font-style:normal;background:linear-gradient(135deg,var(--blue2),var(--cyan2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.demo-p{font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:28px}
+.chk{list-style:none;display:flex;flex-direction:column;gap:11px}
+.chk li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.chk li .ic{
+  width:24px;height:24px;border-radius:6px;
+  background:rgba(16,185,129,.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;flex-shrink:0;
+}
+
+/* Phone */
+.phone{
+  width:296px;background:#0D1117;
+  border-radius:40px;padding:18px 14px;
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:
+    0 48px 100px rgba(0,0,0,.7),
+    0 0 0 1px rgba(255,255,255,.03),
+    inset 0 1px 0 rgba(255,255,255,.05),
+    0 0 60px rgba(37,99,235,.08);
+}
+.p-notch{width:76px;height:5px;background:rgba(255,255,255,.08);border-radius:3px;margin:0 auto 14px}
+.p-head{display:flex;align-items:center;gap:10px;padding:0 4px 12px;border-bottom:1px solid rgba(255,255,255,.05);margin-bottom:12px}
+.p-av{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.p-nm{font-size:13px;font-weight:600}
+.p-st{font-size:10px;color:var(--cyan2)}
+.chatbox{min-height:310px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.bbl{
+  padding:9px 12px;border-radius:14px;
+  font-size:12.5px;line-height:1.5;max-width:92%;
+  opacity:0;transform:translateY(8px) scale(.96);
+  transition:opacity .35s,transform .35s;
+}
+.bbl.show{opacity:1;transform:translateY(0) scale(1)}
+.b-in{background:#161d28;border-radius:4px 14px 14px 14px;align-self:flex-start;color:var(--text)}
+.b-out{background:#0d2340;border-radius:14px 4px 14px 14px;align-self:flex-end;border:1px solid rgba(37,99,235,.25);color:var(--text)}
+.b-time{font-size:10px;color:rgba(255,255,255,.25);text-align:right;margin-top:3px}
+.b-hl{margin-top:6px;background:rgba(6,182,212,.1);border-left:2px solid var(--cyan);padding:6px 9px;border-radius:6px;font-size:11.5px;font-weight:600;color:var(--cyan2)}
+.typing{
+  display:flex;align-items:center;gap:4px;padding:10px 13px;
+  background:#161d28;border-radius:4px 14px 14px 14px;
+  align-self:flex-start;width:54px;opacity:0;transition:opacity .25s;
+}
+.typing.show{opacity:1}
+.td{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);animation:tb 1.2s infinite}
+.td:nth-child(2){animation-delay:.2s}
+.td:nth-child(3){animation-delay:.4s}
+@keyframes tb{0%,80%,100%{transform:scale(.55);opacity:.3}40%{transform:scale(1);opacity:1}}
+
+/* ════════ FEATURES ════════ */
+#features{background:var(--ink2)}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fc{
+  background:var(--ink);border:1px solid var(--border);
+  border-radius:18px;padding:28px;position:relative;
+  overflow:hidden;transition:all .25s;
+}
+.fc::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:1.5px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.fc:hover{border-color:rgba(37,99,235,.3);transform:translateY(-4px)}
+.fc:hover::after{transform:scaleX(1)}
+.fc-ico{
+  width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(6,182,212,.12));
+  border:1px solid rgba(37,99,235,.18);
+  display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;
+}
+.fc h3{font-family:'Cabinet Grotesk',sans-serif;font-size:17px;font-weight:800;letter-spacing:-.3px;margin-bottom:7px}
+.fc p{font-size:13.5px;color:var(--muted);line-height:1.6}
+
+/* ════════ TESTIMONIALS ════════ */
+#testi{background:var(--ink)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tc{background:var(--ink2);border:1px solid var(--border);border-radius:18px;padding:28px}
+.stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:14px}
+.tc-text{font-size:15px;line-height:1.7;font-style:italic;color:rgba(240,244,255,.8);margin-bottom:20px}
+.tc-author{display:flex;align-items:center;gap:12px}
+.tc-av{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.tc-name{font-size:14px;font-weight:600}
+.tc-role{font-size:12px;color:var(--muted)}
+
+/* ════════ PRICING ════════ */
+#pricing{background:var(--ink2)}
+.pgrid{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.pc{
+  background:var(--ink);border:1.5px solid var(--border);
+  border-radius:22px;padding:36px 28px;width:274px;
+  text-align:center;position:relative;transition:all .25s;
+}
+.pc:hover{transform:translateY(-5px)}
+.pc.pop{
+  border-color:var(--blue);
+  background:linear-gradient(160deg,rgba(37,99,235,.1),var(--ink));
+  box-shadow:0 0 40px rgba(37,99,235,.15);
+}
+.pop-tag{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  color:white;font-size:10.5px;font-weight:700;
+  padding:4px 16px;border-radius:20px;letter-spacing:.5px;white-space:nowrap;
+}
+.p-nm{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.p-pr{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:52px;font-weight:900;letter-spacing:-3px;line-height:1;margin-bottom:4px;
+}
+.p-pr sup{font-size:22px;vertical-align:top;margin-top:10px;display:inline-block}
+.p-mo{font-size:13px;color:var(--muted);margin-bottom:22px}
+.p-list{list-style:none;text-align:left;display:flex;flex-direction:column;gap:9px;margin-bottom:28px}
+.p-list li{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:9px}
+.ck{color:#34D399;font-size:14px}
+.p-btn{
+  width:100%;padding:12px;border-radius:10px;
+  font-size:14px;font-weight:700;cursor:pointer;
+  font-family:'Instrument Sans',sans-serif;border:none;transition:all .2s;
+}
+.pb-solid{background:linear-gradient(135deg,var(--blue),var(--cyan));color:white;box-shadow:0 0 20px rgba(37,99,235,.3)}
+.pb-solid:hover{box-shadow:0 0 32px rgba(37,99,235,.5)}
+.pb-out{background:transparent;border:1px solid var(--border);color:var(--text)}
+.pb-out:hover{border-color:var(--blue3);color:var(--blue3)}
+
+/* ════════ FAQ ════════ */
+#faq{background:var(--ink)}
+.fwrap{max-width:680px;margin:0 auto}
+.fi{border-bottom:1px solid var(--border);padding:22px 0}
+.fq{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:17px;font-weight:700;letter-spacing:-.3px;
+  cursor:pointer;display:flex;justify-content:space-between;
+  align-items:center;gap:20px;user-select:none;transition:color .2s;
+}
+.fq:hover{color:var(--cyan2)}
+.fi-ico{color:var(--cyan2);font-size:22px;flex-shrink:0;transition:transform .3s;line-height:1}
+.fa{font-size:14.5px;color:var(--muted);line-height:1.7;margin-top:12px;display:none;font-weight:400}
+.fi.open .fa{display:block}
+.fi.open .fi-ico{transform:rotate(45deg)}
+
+/* ════════ CTA BANNER ════════ */
+.cta-wrap{max-width:1080px;margin:0 auto 90px;padding:0 24px}
+.cta-band{
+  background:linear-gradient(135deg,#1e3a8a 0%,var(--blue) 40%,var(--cyan) 80%,#0891b2 100%);
+  border-radius:24px;padding:72px 48px;text-align:center;
+  position:relative;overflow:hidden;
+  box-shadow:0 0 60px rgba(37,99,235,.3);
+}
+.cta-band::before{
+  content:'';position:absolute;
+  top:-100px;right:-100px;
+  width:400px;height:400px;
+  background:rgba(255,255,255,.06);border-radius:50%;
+}
+.cta-band::after{
+  content:'';position:absolute;
+  bottom:-120px;left:-80px;
+  width:350px;height:350px;
+  background:rgba(255,255,255,.04);border-radius:50%;
+}
+.cta-band h2{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:clamp(28px,4.5vw,52px);font-weight:900;
+  letter-spacing:-2px;margin-bottom:14px;position:relative;z-index:1;
+}
+.cta-band p{font-size:17px;opacity:.85;margin-bottom:36px;position:relative;z-index:1}
+.btn-wh{
+  background:white;color:var(--blue);border:none;
+  padding:16px 40px;border-radius:10px;
+  font-size:16px;font-weight:700;cursor:pointer;
+  font-family:'Instrument Sans',sans-serif;transition:all .2s;
+  position:relative;z-index:1;
+}
+.btn-wh:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.2)}
+
+/* ════════ FOOTER ════════ */
+footer{
+  background:var(--ink2);border-top:1px solid var(--border);
+  padding:56px 40px 32px;
+}
+.foot-inner{
+  max-width:1080px;margin:0 auto;
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;
+}
+.foot-brand p{font-size:13.5px;color:var(--muted);line-height:1.65;margin-top:14px;max-width:220px}
+.foot-col h4{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:12px;font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:16px;
+}
+.foot-col a{display:block;font-size:13.5px;color:var(--muted);text-decoration:none;margin-bottom:9px;transition:color .2s}
+.foot-col a:hover{color:var(--text)}
+.foot-bottom{
+  max-width:1080px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:24px;border-top:1px solid var(--border);
+  font-size:12px;color:rgba(240,244,255,.25);
+}
+.socials{display:flex;gap:10px}
+.soc{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--glass);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;cursor:pointer;transition:all .2s;text-decoration:none;
+}
+.soc:hover{background:var(--blue);border-color:var(--blue)}
+
+/* ════════ MODAL ════════ */
+.mo{
+  position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;
+  display:none;align-items:center;justify-content:center;
+  padding:20px;backdrop-filter:blur(16px);
+}
+.mo.open{display:flex}
+.md{
+  background:var(--ink2);border:1px solid var(--border);
+  border-radius:22px;padding:40px;max-width:420px;
+  width:100%;position:relative;
+  animation:mdin .3s ease both;
+  box-shadow:0 0 60px rgba(37,99,235,.15);
+}
+.md::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),transparent);
+}
+@keyframes mdin{from{opacity:0;transform:scale(.93) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mc{
+  position:absolute;top:16px;right:16px;background:var(--glass);
+  border:none;color:var(--muted);width:32px;height:32px;
+  border-radius:50%;font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;
+}
+.mc:hover{background:var(--border);color:var(--text)}
+.md h3{font-family:'Cabinet Grotesk',sans-serif;font-size:26px;font-weight:900;letter-spacing:-.5px;margin-bottom:6px;margin-top:16px}
+.md-sub{font-size:14px;color:var(--muted);margin-bottom:24px}
+.plan-pill{
+  background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.22);
+  border-radius:12px;padding:14px 18px;margin-bottom:22px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.pp-nm{font-weight:600;font-size:15px}
+.pp-pr{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:22px;font-weight:900;
+  background:linear-gradient(135deg,var(--blue2),var(--cyan2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.flabel{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:block}
+.finput{
+  width:100%;background:var(--ink3);border:1.5px solid var(--border);
+  color:var(--text);padding:11px 15px;border-radius:9px;
+  font-size:14.5px;font-family:'Instrument Sans',sans-serif;outline:none;
+  transition:border .2s;margin-bottom:14px;
+}
+.finput:focus{border-color:var(--blue)}
+.finput::placeholder{color:rgba(240,244,255,.2)}
+.paybtn{
+  width:100%;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  color:white;border:none;
+  padding:14px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;
+  font-family:'Instrument Sans',sans-serif;margin-top:4px;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 0 24px rgba(37,99,235,.3);
+}
+.paybtn:hover{box-shadow:0 0 36px rgba(37,99,235,.5)}
+.sec-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* ════════ RESPONSIVE ════════ */
+@media(max-width:900px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .demo-layout{flex-direction:column;gap:36px;padding:0 16px}
+  .steps{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .tgrid{grid-template-columns:1fr}
+  .pgrid{flex-direction:column;align-items:center}
+  .foot-inner{grid-template-columns:1fr 1fr;gap:28px}
+  .hero-h1{letter-spacing:-2px}
+  .s-title{letter-spacing:-1.5px}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  section{padding:72px 16px}
+}
+@media(max-width:600px){
+  .feat-grid{grid-template-columns:1fr}
+  .foot-inner{grid-template-columns:1fr}
+  .phone{width:264px}
+  .cockpit{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- Starfield -->
+<div id="stars"></div>
+
+<!-- ════════ NAV ════════ -->
+<nav id="nav">
+  <a href="#" style="text-decoration:none;display:flex;align-items:center">
+    <svg width="172" height="38" viewBox="0 0 200 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Pilot wing / plane icon -->
+      <circle cx="19" cy="19" r="18" fill="url(#ng)" opacity=".15"/>
+      <circle cx="19" cy="19" r="18" fill="none" stroke="url(#ng)" stroke-width="1"/>
+      <!-- Plane silhouette -->
+      <path d="M8 22 L24 14 L28 16 L18 22 L20 28 L16 26 Z" fill="url(#ng)"/>
+      <path d="M14 16 L24 14 L22 20 Z" fill="url(#ng)" opacity=".6"/>
+      <!-- Dollar currency spark -->
+      <circle cx="30" cy="10" r="5" fill="url(#ng2)"/>
+      <text x="27.5" y="13.5" font-family="sans-serif" font-weight="900" font-size="7" fill="white">$</text>
+      <defs>
+        <linearGradient id="ng" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#3B82F6"/>
+          <stop offset="100%" stop-color="#06B6D4"/>
+        </linearGradient>
+        <linearGradient id="ng2" x1="0" y1="0" x2="10" y2="10" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F59E0B"/>
+          <stop offset="100%" stop-color="#FCD34D"/>
+        </linearGradient>
+      </defs>
+      <!-- Wordmark -->
+      <text x="46" y="16" font-family="'Cabinet Grotesk',sans-serif" font-weight="900" font-size="15" fill="#F0F4FF" letter-spacing="-0.5">Cash</text>
+      <text x="83" y="16" font-family="'Cabinet Grotesk',sans-serif" font-weight="900" font-size="15" fill="url(#ng)" letter-spacing="-0.5">Pilot</text>
+      <text x="119" y="16" font-family="'Cabinet Grotesk',sans-serif" font-weight="700" font-size="11" fill="#F59E0B" letter-spacing="0.5"> AI</text>
+      <text x="46" y="30" font-family="'Instrument Sans',sans-serif" font-weight="400" font-size="10" fill="rgba(240,244,255,0.38)" letter-spacing="0.8">YOUR AI FINANCE CO-PILOT</text>
+    </svg>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-r">
+    <button class="btn-ghost">Log in</button>
+    <button class="btn-solid" onclick="openModal('Standard',10)">Start Free →</button>
+  </div>
+</nav>
+
+<!-- ════════ HERO ════════ -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-orb"></div>
+
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    WhatsApp · AI · Built for Africa
+  </div>
+
+  <h1 class="hero-h1">
+    <span class="word-cash">Cash</span><span class="word-pilot">Pilot</span><span class="word-ai"> AI</span>
+  </h1>
+  <p class="hero-tagline">Your AI Co-Pilot for Business Finance</p>
+  <p class="hero-sub">Track sales, expenses & profit for your African business — just by chatting on WhatsApp. No spreadsheets. No accountant needed.</p>
+
+  <div class="hero-ctas">
+    <button class="btn-primary" onclick="openModal('Standard',10)">
+      🚀 Start for Free
+    </button>
+    <button class="btn-outline" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">
+      See how it works ↓
+    </button>
+  </div>
+
+  <div class="hero-proof">
+    <div class="avs">
+      <div class="av">👩🏾</div><div class="av">👨🏿</div><div class="av">👩🏽</div><div class="av">👨🏾</div>
+    </div>
+    <div class="proof-t">Trusted by <strong>2,000+ businesses</strong> across Ghana, Nigeria & Kenya</div>
+  </div>
+
+  <!-- Cockpit dashboard widget -->
+  <div class="cockpit" style="margin-top:60px;position:relative;z-index:1">
+    <div class="cockpit-header">
+      <div class="cockpit-title">📊 CashPilot Dashboard — Weekly Overview</div>
+      <div class="cockpit-live"><span></span> Live</div>
+    </div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-val up" id="mRev">GH₵0</div>
+        <div class="metric-label">Revenue</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val" id="mExp">GH₵0</div>
+        <div class="metric-label">Expenses</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val up" id="mProfit">GH₵0</div>
+        <div class="metric-label">Net Profit ↑</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val blue" id="mTxns">0</div>
+        <div class="metric-label">Transactions</div>
+      </div>
+    </div>
+    <div class="sparkline" id="spark"></div>
+  </div>
+</section>
+
+<!-- ════════ TICKER ════════ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="tick-item"><span class="tick-sep">✈</span> Your AI Finance Co-Pilot</span>
+    <span class="tick-item"><span class="tick-sep">·</span> Track Profit on WhatsApp</span>
+    <span class="tick-item"><span class="tick-sep">·</span> No App to Download</span>
+    <span class="tick-item"><span class="tick-sep">·</span> Twi · Pidgin · Hausa · English</span>
+    <span class="tick-item"><span class="tick-sep">·</span> GH₵ · NGN · KES Supported</span>
+    <span class="tick-item"><span class="tick-sep">·</span> MoMo & Card Payments</span>
+    <span class="tick-item"><span class="tick-sep">·</span> 7 Days Free Trial</span>
+    <span class="tick-item"><span class="tick-sep">✈</span> Your AI Finance Co-Pilot</span>
+    <span class="tick-item"><span class="tick-sep">·</span> Track Profit on WhatsApp</span>
+    <span class="tick-item"><span class="tick-sep">·</span> No App to Download</span>
+    <span class="tick-item"><span class="tick-sep">·</span> Twi · Pidgin · Hausa · English</span>
+    <span class="tick-item"><span class="tick-sep">·</span> GH₵ · NGN · KES Supported</span>
+    <span class="tick-item"><span class="tick-sep">·</span> MoMo & Card Payments</span>
+    <span class="tick-item"><span class="tick-sep">·</span> 7 Days Free Trial</span>
+  </div>
+</div>
+
+<!-- ════════ HOW IT WORKS ════════ -->
+<section id="how">
+  <div class="wrap">
+    <div class="eyebrow">How It Works</div>
+    <h2 class="s-title">Up and running<br>in <em>3 steps</em></h2>
+    <p class="s-sub">No training. No downloads. Just start chatting with your AI co-pilot.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon">📱</div>
+        <h3>Subscribe & Connect</h3>
+        <p>Pick a plan, pay with MoMo or card, and link your WhatsApp number. Takes under 2 minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon">💬</div>
+        <h3>Chat Your Transactions</h3>
+        <p>Message CashPilot when you make a sale or spend money — in plain language or voice notes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon">📊</div>
+        <h3>Get Instant Insights</h3>
+        <p>Ask your co-pilot for profit anytime. Get daily and weekly summaries automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ DEMO ════════ -->
+<section id="demo-s">
+  <div class="demo-layout">
+    <div class="demo-l">
+      <div class="eyebrow" style="text-align:left;margin-bottom:10px">See It In Action</div>
+      <h2 class="demo-h">Just tell CashPilot<br>what you <em>sold</em></h2>
+      <p class="demo-p">Send a WhatsApp message like you'd tell a friend. Your AI co-pilot understands plain language, calculates your profit instantly, and keeps your books up to date — 24/7.</p>
+      <ul class="chk">
+        <li><span class="ic">✓</span> "I sold 4 bags of rice — GH₵90 each"</li>
+        <li><span class="ic">✓</span> "Spent GH₵200 on restock today"</li>
+        <li><span class="ic">✓</span> "What's my profit this week, Pilot?"</li>
+        <li><span class="ic">🎤</span> Voice notes work too</li>
+      </ul>
+    </div>
+    <div class="demo-r">
+      <div class="phone">
+        <div class="p-notch"></div>
+        <div class="p-head">
+          <div class="p-av">✈️</div>
+          <div>
+            <div class="p-nm">CashPilot AI</div>
+            <div class="p-st">● Co-pilot online</div>
+          </div>
+        </div>
+        <div class="chatbox" id="chatBox">
+          <div class="typing show" id="initTyp"><div class="td"></div><div class="td"></div><div class="td"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FEATURES ════════ -->
+<section id="features">
+  <div class="wrap">
+    <div class="eyebrow">Features</div>
+    <h2 class="s-title">Everything your<br>business <em>needs</em></h2>
+    <p class="s-sub">Built for African entrepreneurs — traders, vendors, food sellers, service businesses and beyond.</p>
+    <div class="feat-grid">
+      <div class="fc"><div class="fc-ico">💬</div><h3>WhatsApp Native</h3><p>No new app. Use the WhatsApp on your phone — in English, Twi, Pidgin or Hausa.</p></div>
+      <div class="fc"><div class="fc-ico">🤖</div><h3>AI Co-Pilot</h3><p>Your AI understands plain language. "Sold 5 chickens for 200 cedis" — recorded instantly.</p></div>
+      <div class="fc"><div class="fc-ico">📊</div><h3>Daily Reports</h3><p>Automated summaries delivered to your WhatsApp every morning. Always know where you stand.</p></div>
+      <div class="fc"><div class="fc-ico">💰</div><h3>Profit Tracking</h3><p>Track revenue, expenses, and net profit in real time. Know exactly what you're making.</p></div>
+      <div class="fc"><div class="fc-ico">📁</div><h3>Export Reports</h3><p>Download clean PDF or Excel reports for your accountant, bank, or business partner.</p></div>
+      <div class="fc"><div class="fc-ico">🔔</div><h3>Smart Alerts</h3><p>Your co-pilot alerts you when expenses spike, profit drops, or transactions haven't been logged.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ TESTIMONIALS ════════ -->
+<section id="testi">
+  <div class="wrap">
+    <div class="eyebrow">Testimonials</div>
+    <h2 class="s-title">Loved by African<br><em>entrepreneurs</em></h2>
+    <p class="s-sub">From market traders to growing SMEs across Ghana, Nigeria and Kenya.</p>
+    <div class="tgrid">
+      <div class="tc">
+        <div class="stars">★★★★★</div>
+        <p class="tc-text">"Before CashPilot I had no idea if I was making profit. Now I just WhatsApp my sales and my co-pilot tells me everything at the end of the day."</p>
+        <div class="tc-author"><div class="tc-av">👩🏾</div><div><div class="tc-name">Akosua Mensah</div><div class="tc-role">Fabric Trader, Kumasi</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="stars">★★★★★</div>
+        <p class="tc-text">"My accountant charged GH₵500/month. CashPilot AI does the same job for $10. The weekly report is exactly what I need to grow."</p>
+        <div class="tc-author"><div class="tc-av">👨🏿</div><div><div class="tc-name">Emeka Okafor</div><div class="tc-role">Restaurant Owner, Lagos</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="stars">★★★★★</div>
+        <p class="tc-text">"I speak to it in Twi and it understands. It feels like having a business co-pilot who actually knows my language and my market."</p>
+        <div class="tc-author"><div class="tc-av">👩🏽</div><div><div class="tc-name">Abena Sarpong</div><div class="tc-role">Cosmetics Vendor, Accra</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ PRICING ════════ -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="eyebrow">Pricing</div>
+    <h2 class="s-title">Simple, honest<br><em>pricing</em></h2>
+    <p class="s-sub">No hidden fees. Cancel anytime. Pay with Mobile Money or card.</p>
+    <div class="pgrid">
+      <div class="pc">
+        <div class="p-nm">Starter</div>
+        <div class="p-pr"><sup>$</sup>5</div>
+        <div class="p-mo">per month</div>
+        <ul class="p-list">
+          <li><span class="ck">✓</span> 1 WhatsApp number</li>
+          <li><span class="ck">✓</span> 50 transactions/mo</li>
+          <li><span class="ck">✓</span> Daily profit summary</li>
+          <li><span class="ck">✓</span> Basic reports</li>
+          <li><span class="ck">✓</span> English language</li>
+        </ul>
+        <button class="p-btn pb-out" onclick="openModal('Starter',5)">Get Started</button>
+      </div>
+      <div class="pc pop">
+        <div class="pop-tag">✈ Most Popular</div>
+        <div class="p-nm">Standard</div>
+        <div class="p-pr"><sup>$</sup>10</div>
+        <div class="p-mo">per month</div>
+        <ul class="p-list">
+          <li><span class="ck">✓</span> 2 WhatsApp numbers</li>
+          <li><span class="ck">✓</span> Unlimited transactions</li>
+          <li><span class="ck">✓</span> Weekly & monthly reports</li>
+          <li><span class="ck">✓</span> PDF & Excel export</li>
+          <li><span class="ck">✓</span> 3 local languages</li>
+          <li><span class="ck">✓</span> Expense categories</li>
+        </ul>
+        <button class="p-btn pb-solid" onclick="openModal('Standard',10)">Get Started</button>
+      </div>
+      <div class="pc">
+        <div class="p-nm">Premium</div>
+        <div class="p-pr"><sup>$</sup>20</div>
+        <div class="p-mo">per month</div>
+        <ul class="p-list">
+          <li><span class="ck">✓</span> 5 WhatsApp numbers</li>
+          <li><span class="ck">✓</span> Multi-location tracking</li>
+          <li><span class="ck">✓</span> Team member access</li>
+          <li><span class="ck">✓</span> Advanced analytics</li>
+          <li><span class="ck">✓</span> Priority support</li>
+          <li><span class="ck">✓</span> All languages</li>
+        </ul>
+        <button class="p-btn pb-out" onclick="openModal('Premium',20)">Get Started</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FAQ ════════ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h2 class="s-title">Common <em>questions</em></h2>
+    <p class="s-sub">Everything you need to know before taking off.</p>
+    <div class="fwrap">
+      <div class="fi open">
+        <div class="fq" onclick="toggleFaq(this)">Do I need a smartphone or laptop?<span class="fi-ico">+</span></div>
+        <div class="fa">No laptop needed. Any smartphone that runs WhatsApp works. If you can send a message, you can use CashPilot AI.</div>
+      </div>
+      <div class="fi">
+        <div class="fq" onclick="toggleFaq(this)">Do you accept Mobile Money?<span class="fi-ico">+</span></div>
+        <div class="fa">Yes! We accept MTN MoMo, Vodafone Cash, AirtelTigo Money, and Visa/Mastercard via Paystack. Monthly, no contract.</div>
+      </div>
+      <div class="fi">
+        <div class="fq" onclick="toggleFaq(this)">Is my business data safe?<span class="fi-ico">+</span></div>
+        <div class="fa">Absolutely. Your data is encrypted and never shared with third parties. Export or delete your data anytime.</div>
+      </div>
+      <div class="fi">
+        <div class="fq" onclick="toggleFaq(this)">Can I cancel anytime?<span class="fi-ico">+</span></div>
+        <div class="fa">Yes — cancel with no questions asked. You keep access until the end of your billing period.</div>
+      </div>
+      <div class="fi">
+        <div class="fq" onclick="toggleFaq(this)">What languages does CashPilot AI support?<span class="fi-ico">+</span></div>
+        <div class="fa">Currently English, Twi, Nigerian Pidgin, and Hausa. Yoruba and Swahili coming soon. Standard and Premium get all languages.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-wrap">
+  <div class="cta-band">
+    <h2>Ready for takeoff?</h2>
+    <p>Join 2,000+ African entrepreneurs flying with CashPilot AI. First 7 days free.</p>
+    <button class="btn-wh" onclick="openModal('Standard',10)">🚀 Start Your Free Trial →</button>
+  </div>
+</div>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <svg width="155" height="34" viewBox="0 0 200 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="19" cy="19" r="18" fill="url(#fg)" opacity=".12"/>
+        <circle cx="19" cy="19" r="18" fill="none" stroke="url(#fg)" stroke-width="1"/>
+        <path d="M8 22 L24 14 L28 16 L18 22 L20 28 L16 26 Z" fill="url(#fg)"/>
+        <path d="M14 16 L24 14 L22 20 Z" fill="url(#fg)" opacity=".6"/>
+        <circle cx="30" cy="10" r="5" fill="url(#fg2)"/>
+        <text x="27.5" y="13.5" font-family="sans-serif" font-weight="900" font-size="7" fill="white">$</text>
+        <defs>
+          <linearGradient id="fg" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#06B6D4"/>
+          </linearGradient>
+          <linearGradient id="fg2" x1="0" y1="0" x2="10" y2="10" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#FCD34D"/>
+          </linearGradient>
+        </defs>
+        <text x="46" y="16" font-family="'Cabinet Grotesk',sans-serif" font-weight="900" font-size="15" fill="#F0F4FF" letter-spacing="-0.5">Cash</text>
+        <text x="83" y="16" font-family="'Cabinet Grotesk',sans-serif" font-weight="900" font-size="15" fill="url(#fg)" letter-spacing="-0.5">Pilot</text>
+        <text x="119" y="16" font-family="'Cabinet Grotesk',sans-serif" font-weight="700" font-size="11" fill="#F59E0B"> AI</text>
+        <text x="46" y="30" font-family="'Instrument Sans',sans-serif" font-weight="400" font-size="10" fill="rgba(240,244,255,0.3)" letter-spacing="0.8">YOUR AI FINANCE CO-PILOT</text>
+      </svg>
+      <p>The AI-powered WhatsApp finance tracker built for African businesses.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Product</h4>
+      <a href="#how">How it works</a><a href="#features">Features</a>
+      <a href="#pricing">Pricing</a><a href="#">Demo</a>
+    </div>
+    <div class="foot-col">
+      <h4>Company</h4>
+      <a href="#">About</a><a href="#">Blog</a>
+      <a href="#">Careers</a><a href="#">Contact</a>
+    </div>
+    <div class="foot-col">
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a><a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 CashPilot AI Ltd. All rights reserved. Built for Africa. ✈</span>
+    <div class="socials">
+      <a class="soc" href="#" title="WhatsApp">💬</a>
+      <a class="soc" href="#" title="Facebook">📘</a>
+      <a class="soc" href="#" title="Instagram">📸</a>
+      <a class="soc" href="#" title="X">🐦</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════ MODAL ════════ -->
+<div class="mo" id="modal">
+  <div class="md">
+    <button class="mc" onclick="closeModal()">✕</button>
+    <svg width="130" height="28" viewBox="0 0 200 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="19" cy="19" r="18" fill="url(#mg)" opacity=".12"/>
+      <circle cx="19" cy="19" r="18" fill="none" stroke="url(#mg)" stroke-width="1"/>
+      <path d="M8 22 L24 14 L28 16 L18 22 L20 28 L16 26 Z" fill="url(#mg)"/>
+      <circle cx="30" cy="10" r="5" fill="#F59E0B"/>
+      <text x="27.5" y="13.5" font-family="sans-serif" font-weight="900" font-size="7" fill="white">$</text>
+      <defs>
+        <linearGradient id="mg" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#06B6D4"/>
+        </linearGradient>
+      </defs>
+      <text x="46" y="16" font-family="'Cabinet Grotesk',sans-serif" font-weight="900" font-size="15" fill="#F0F4FF" letter-spacing="-0.5">Cash</text>
+      <text x="83" y="16" font-family="'Cabinet Grotesk',sans-serif" font-weight="900" font-size="15" fill="url(#mg)" letter-spacing="-0.5">Pilot</text>
+      <text x="119" y="16" font-family="'Cabinet Grotesk',sans-serif" font-weight="700" font-size="11" fill="#F59E0B"> AI</text>
+    </svg>
+    <h3>Subscribe to CashPilot</h3>
+    <p class="md-sub">Ready for takeoff? One step away from knowing your profit.</p>
+    <div class="plan-pill">
+      <div class="pp-nm" id="mPlan">Standard Plan</div>
+      <div class="pp-pr" id="mPrice">$10/mo</div>
+    </div>
+    <label class="flabel">Full Name</label>
+    <input class="finput" type="text" id="mName" placeholder="e.g. Kwame Asante">
+    <label class="flabel">Email Address</label>
+    <input class="finput" type="email" id="mEmail" placeholder="e.g. kwame@business.com">
+    <label class="flabel">WhatsApp Number</label>
+    <input class="finput" type="tel" id="mPhone" placeholder="e.g. +233 24 000 0000">
+    <button class="paybtn" onclick="processPayment()">🔒 Pay with Paystack</button>
+    <div class="sec-note">🔒 Secured by Paystack · MTN MoMo · Visa · Mastercard</div>
+  </div>
+</div>
+
+<script>
+// ── STARFIELD ──────────────────────────────────────────────────────────────
+(function(){
+  const el=document.getElementById('stars');
+  for(let i=0;i<120;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    const size=Math.random()*2+.5;
+    s.style.cssText=`
+      left:${Math.random()*100}%;top:${Math.random()*100}%;
+      width:${size}px;height:${size}px;
+      --a:${Math.random()*.5+.1};
+      --d:${Math.random()*4+2}s;
+      --dl:${Math.random()*4}s;
+    `;
+    el.appendChild(s);
+  }
+})();
+
+// ── COCKPIT COUNTERS ───────────────────────────────────────────────────────
+function countUp(el,target,pre,dur){
+  const s=Date.now();
+  (function step(){
+    const p=Math.min((Date.now()-s)/dur,1);
+    const e=1-Math.pow(1-p,3);
+    el.textContent=pre+Math.round(e*target).toLocaleString();
+    if(p<1)requestAnimationFrame(step);
+  })();
+}
+
+function buildSparkline(){
+  const vals=[55,70,45,85,65,90,100];
+  const sp=document.getElementById('spark');
+  if(!sp)return;
+  sp.innerHTML='';
+  vals.forEach((v,i)=>{
+    const d=document.createElement('div');
+    d.className='spark'+(i===6?' hi':'');
+    d.style.height='0px';
+    sp.appendChild(d);
+    setTimeout(()=>{d.style.height=(v*.36)+'px';},300+i*80);
+  });
+}
+
+// Trigger when cockpit enters view
+const cockpitObs=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){
+    cockpitObs.disconnect();
+    setTimeout(()=>{
+      countUp(document.getElementById('mRev'),1840,'GH₵',1200);
+      countUp(document.getElementById('mExp'),1120,'GH₵',1200);
+      countUp(document.getElementById('mProfit'),720,'GH₵',1400);
+      countUp(document.getElementById('mTxns'),47,'',900);
+      buildSparkline();
+    },400);
+  }
+},{threshold:.3});
+cockpitObs.observe(document.querySelector('.cockpit'));
+
+// ── CHAT DEMO ──────────────────────────────────────────────────────────────
+const MSGS=[
+  {d:'in', delay:700,  text:'Hi CashPilot ✈️ I sold 4 bags of rice — GH₵90 each'},
+  {d:'out',delay:1800, text:'✅ Recorded!\n<div class="b-hl">💰 Sales: GH₵ 360 · Today\'s profit: GH₵ 126</div>',t:'10:15'},
+  {d:'in', delay:3300, text:'I spent GH₵200 on restock'},
+  {d:'out',delay:4400, text:'📦 Expense logged!\n<div class="b-hl">📉 Expenses today: GH₵ 200</div>',t:'10:18'},
+  {d:'in', delay:5900, text:'What\'s my profit this week, Pilot? 🙏'},
+  {d:'out',delay:7100, text:'📊 Weekly Summary:\nRevenue: GH₵ 1,840 · Costs: GH₵ 1,120\n<div class="b-hl">✈️ Net Profit: GH₵ 720 — great week!</div>',t:'10:19'},
+];
+
+function startChat(){
+  const box=document.getElementById('chatBox');
+  box.innerHTML='<div class="typing show" id="it0"><div class="td"></div><div class="td"></div><div class="td"></div></div>';
+  MSGS.forEach((m,i)=>{
+    setTimeout(()=>{
+      if(m.d==='out'){
+        const t=document.createElement('div');
+        t.className='typing show';t.id='it'+i;
+        t.innerHTML='<div class="td"></div><div class="td"></div><div class="td"></div>';
+        box.appendChild(t);box.scrollTop=9999;
+        setTimeout(()=>{const e=document.getElementById('it'+i);if(e)e.remove();addBbl(box,m);},700);
+      } else {
+        const e=document.getElementById('it0');if(e)e.remove();
+        addBbl(box,m);
+      }
+    },m.delay);
+  });
+}
+function addBbl(box,m){
+  const b=document.createElement('div');
+  b.className='bbl b-'+m.d;
+  let h=m.text.replace(/\n/g,'<br>');
+  if(m.t)h+=`<div class="b-time">${m.t} ✓✓</div>`;
+  b.innerHTML=h;box.appendChild(b);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('show')));
+  box.scrollTop=9999;
+}
+const demoObs=new IntersectionObserver(e=>{
+  if(e[0].isIntersecting){demoObs.disconnect();startChat();}
+},{threshold:.3});
+demoObs.observe(document.getElementById('demo-s'));
+
+// ── FAQ ────────────────────────────────────────────────────────────────────
+function toggleFaq(el){
+  const item=el.closest('.fi');
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.fi').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+// ── MODAL ──────────────────────────────────────────────────────────────────
+let plan={name:'Standard',amount:10};
+function openModal(name,amount){
+  plan={name,amount};
+  document.getElementById('mPlan').textContent=name+' Plan';
+  document.getElementById('mPrice').textContent='$'+amount+'/mo';
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+
+// ── PAYSTACK ───────────────────────────────────────────────────────────────
+function processPayment(){
+  const name=document.getElementById('mName').value.trim();
+  const email=document.getElementById('mEmail').value.trim();
+  const phone=document.getElementById('mPhone').value.trim();
+  if(!name||!email||!phone){alert('Please fill in all fields.');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){alert('Please enter a valid email.');return;}
+  var h=PaystackPop.setup({
+    key:'YOUR_PUBLIC_KEY', // 🔑 Replace with your Paystack public key
+    email,amount:plan.amount*100*15,currency:'GHS',
+    ref:'cp_'+Math.random().toString(36).substr(2,9),
+    metadata:{custom_fields:[
+      {display_name:'Name',variable_name:'name',value:name},
+      {display_name:'WhatsApp',variable_name:'phone',value:phone},
+      {display_name:'Plan',variable_name:'plan',value:plan.name}
+    ]},
+    callback:function(r){closeModal();showSuccess(name,plan.name,r.reference);},
+    onClose:function(){}
+  });
+  h.openIframe();
+}
+function showSuccess(name,planName,ref){
+  const o=document.createElement('div');
+  o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:600;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(16px)';
+  o.innerHTML=`
+    <div style="background:#0A0E18;border:1px solid rgba(37,99,235,.3);border-radius:22px;padding:48px 40px;max-width:420px;width:100%;text-align:center;box-shadow:0 0 60px rgba(37,99,235,.2)">
+      <div style="font-size:64px;margin-bottom:20px">🎉✈️</div>
+      <h3 style="font-family:'Cabinet Grotesk',sans-serif;font-size:28px;font-weight:900;letter-spacing:-1px;margin-bottom:10px">You're cleared for takeoff, ${name.split(' ')[0]}!</h3>
+      <p style="color:rgba(240,244,255,.55);font-size:15px;line-height:1.65;margin-bottom:22px">Your <strong style="color:#F0F4FF">${planName} plan</strong> is active. CashPilot AI will WhatsApp you within 5 minutes to get you set up.</p>
+      <div style="background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.15);border-radius:10px;padding:10px;font-size:11px;color:rgba(240,244,255,.35);margin-bottom:24px">Ref: ${ref}</div>
+      <button onclick="this.closest('[style]').remove()" style="background:linear-gradient(135deg,#2563EB,#06B6D4);color:white;border:none;padding:13px 36px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Instrument Sans',sans-serif">Let's fly! 🚀</button>
+    </div>`;
+  document.body.appendChild(o);
+}
+
+// ── NAV SCROLL ─────────────────────────────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').style.background=
+    window.scrollY>60?'rgba(5,8,15,.96)':'rgba(5,8,15,.8)';
+});
+</script>
+</body>
+</html>

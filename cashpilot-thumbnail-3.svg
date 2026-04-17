@@ -1,0 +1,138 @@
+<svg class="thumb" id="t3" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="t3bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#010409"/>
+          <stop offset="100%" stop-color="#050C18"/>
+        </linearGradient>
+        <linearGradient id="t3accent" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#2563EB"/>
+          <stop offset="100%" stop-color="#06B6D4"/>
+        </linearGradient>
+        <linearGradient id="t3gold" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#F59E0B"/>
+          <stop offset="100%" stop-color="#FCD34D"/>
+        </linearGradient>
+        <linearGradient id="t3split" x1="0" y1="0" x2="0" y2="720" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#1A2535"/>
+          <stop offset="100%" stop-color="#0D1520"/>
+        </linearGradient>
+        <filter id="t3glow">
+          <feGaussianBlur stdDeviation="30" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- BG split design -->
+      <rect width="1280" height="720" fill="url(#t3bg)"/>
+      <!-- Right panel -->
+      <rect x="680" y="0" width="600" height="720" fill="url(#t3split)" opacity=".7"/>
+      <!-- Diagonal cut -->
+      <polygon points="620,0 720,0 680,720 580,720" fill="url(#t3split)" opacity=".5"/>
+
+      <!-- Blue glow -->
+      <ellipse cx="640" cy="360" rx="500" ry="300" fill="#2563EB" opacity=".05" filter="url(#t3glow)"/>
+
+      <!-- TOP accent line -->
+      <rect x="0" y="0" width="1280" height="4" fill="url(#t3accent)"/>
+
+      <!-- LEFT SIDE content -->
+      <!-- Number badge -->
+      <rect x="60" y="72" width="60" height="60" rx="14" fill="url(#t3accent)"/>
+      <text x="71" y="115" font-family="'Cabinet Grotesk',sans-serif" font-weight="900" font-size="36" fill="white">#1</text>
+
+      <text x="140" y="92" font-family="'Cabinet Grotesk',sans-serif" font-weight="700" font-size="22" fill="rgba(238,242,255,0.5)" letter-spacing="1">AI FINANCE TOOL</text>
+      <text x="140" y="120" font-family="'Cabinet Grotesk',sans-serif" font-weight="700" font-size="22" fill="rgba(238,242,255,0.35)" letter-spacing="1">FOR AFRICAN BUSINESS</text>
+
+      <!-- Main headline -->
+      <text x="58" y="240" font-family="'Cabinet Grotesk',sans-serif" font-weight="900" font-size="94" fill="#EEF2FF" letter-spacing="-4">TRACK</text>
+      <text x="58" y="340" font-family="'Cabinet Grotesk',sans-serif" font-weight="900" font-size="94" fill="url(#t3accent)" letter-spacing="-4">PROFIT</text>
+      <text x="58" y="440" font-family="'Cabinet Grotesk',sans-serif" font-weight="900" font-size="94" fill="#EEF2FF" letter-spacing="-4">ON WHATSAPP</text>
+
+      <!-- Underline decoration -->
+      <rect x="58" y="456" width="540" height="5" rx="2.5" fill="url(#t3gold)"/>
+
+      <!-- Supporting text -->
+      <text x="58" y="520" font-family="'Instrument Sans',sans-serif" font-weight="400" font-size="28" fill="rgba(238,242,255,0.45)">No accountant. No spreadsheets.</text>
+      <text x="58" y="554" font-family="'Instrument Sans',sans-serif" font-weight="400" font-size="28" fill="rgba(238,242,255,0.45)">Just chat. Know your profit instantly.</text>
+
+      <!-- CTA bottom left -->
+      <rect x="58" y="604" width="290" height="64" rx="12" fill="url(#t3accent)"/>
+      <text x="80" y="629" font-family="'Cabinet Grotesk',sans-serif" font-weight="800" font-size="18" fill="white">✈  CashPilot AI</text>
+      <text x="80" y="653" font-family="'Instrument Sans',sans-serif" font-size="15" fill="rgba(255,255,255,0.7)">cashpilot.ai · Free 7-day trial</text>
+
+      <!-- RIGHT SIDE — Dashboard preview -->
+      <!-- Main dashboard card -->
+      <rect x="740" y="60" width="490" height="600" rx="24" fill="#0A1020" stroke="rgba(37,99,235,0.2)" stroke-width="1.5"/>
+      <rect x="740" y="60" width="490" height="4" rx="2" fill="url(#t3accent)"/>
+
+      <!-- Dashboard header -->
+      <text x="770" y="106" font-family="'Cabinet Grotesk',sans-serif" font-weight="800" font-size="16" fill="rgba(238,242,255,0.6)">📊  Weekly Profit Dashboard</text>
+
+      <!-- KPI row -->
+      <rect x="762" y="124" width="144" height="76" rx="12" fill="#111827"/>
+      <text x="782" y="148" font-family="'Instrument Sans',sans-serif" font-size="11" fill="rgba(238,242,255,0.4)" letter-spacing=".5">REVENUE</text>
+      <text x="782" y="184" font-family="'Cabinet Grotesk',sans-serif" font-weight="900" font-size="26" fill="#34D399" letter-spacing="-1">GH₵1,840</text>
+
+      <rect x="918" y="124" width="144" height="76" rx="12" fill="#111827"/>
+      <text x="938" y="148" font-family="'Instrument Sans',sans-serif" font-size="11" fill="rgba(238,242,255,0.4)" letter-spacing=".5">EXPENSES</text>
+      <text x="938" y="184" font-family="'Cabinet Grotesk',sans-serif" font-weight="900" font-size="26" fill="#EEF2FF" letter-spacing="-1">GH₵1,120</text>
+
+      <rect x="1074" y="124" width="138" height="76" rx="12" fill="#0D2040" stroke="rgba(37,99,235,0.3)" stroke-width="1.5"/>
+      <text x="1090" y="148" font-family="'Instrument Sans',sans-serif" font-size="11" fill="rgba(96,165,250,0.7)" letter-spacing=".5">NET PROFIT</text>
+      <text x="1090" y="184" font-family="'Cabinet Grotesk',sans-serif" font-weight="900" font-size="26" fill="#60A5FA" letter-spacing="-1">GH₵720</text>
+
+      <!-- Bar chart area -->
+      <text x="770" y="232" font-family="'Instrument Sans',sans-serif" font-size="12" fill="rgba(238,242,255,0.35)" letter-spacing=".5">DAILY REVENUE THIS WEEK</text>
+      <!-- Bars -->
+      <rect x="770" y="296" width="46" height="80" rx="5" fill="url(#t3accent)" opacity=".5"/>
+      <rect x="826" y="276" width="46" height="100" rx="5" fill="url(#t3accent)" opacity=".6"/>
+      <rect x="882" y="316" width="46" height="60" rx="5" fill="url(#t3accent)" opacity=".45"/>
+      <rect x="938" y="256" width="46" height="120" rx="5" fill="url(#t3accent)" opacity=".75"/>
+      <rect x="994" y="286" width="46" height="90" rx="5" fill="url(#t3accent)" opacity=".6"/>
+      <rect x="1050" y="246" width="46" height="130" rx="5" fill="url(#t3accent)"/>
+      <rect x="1106" y="236" width="46" height="140" rx="5" fill="#06B6D4"/>
+      <!-- Day labels -->
+      <text x="785" y="392" font-family="'Instrument Sans',sans-serif" font-size="11" fill="rgba(238,242,255,0.3)">Mon</text>
+      <text x="841" y="392" font-family="'Instrument Sans',sans-serif" font-size="11" fill="rgba(238,242,255,0.3)">Tue</text>
+      <text x="897" y="392" font-family="'Instrument Sans',sans-serif" font-size="11" fill="rgba(238,242,255,0.3)">Wed</text>
+      <text x="950" y="392" font-family="'Instrument Sans',sans-serif" font-size="11" fill="rgba(238,242,255,0.3)">Thu</text>
+      <text x="1007" y="392" font-family="'Instrument Sans',sans-serif" font-size="11" fill="rgba(238,242,255,0.3)">Fri</text>
+      <text x="1063" y="392" font-family="'Instrument Sans',sans-serif" font-size="11" fill="rgba(238,242,255,0.3)">Sat</text>
+      <text x="1113" y="392" font-family="'Instrument Sans',sans-serif" font-size="11" fill="#22D3EE">Sun</text>
+
+      <!-- Activity items -->
+      <line x1="762" y1="412" x2="1210" y2="412" stroke="rgba(238,242,255,0.06)" stroke-width="1"/>
+      <circle cx="777" cy="440" r="5" fill="#34D399"/>
+      <text x="794" y="445" font-family="'Instrument Sans',sans-serif" font-size="14" fill="rgba(238,242,255,0.7)">Sale recorded · 4 bags rice · GH₵360</text>
+      <text x="1140" y="445" font-family="'Instrument Sans',sans-serif" font-size="12" fill="rgba(238,242,255,0.3)">10:15</text>
+
+      <circle cx="777" cy="474" r="5" fill="#3B82F6"/>
+      <text x="794" y="479" font-family="'Instrument Sans',sans-serif" font-size="14" fill="rgba(238,242,255,0.7)">Expense logged · Restock · GH₵200</text>
+      <text x="1140" y="479" font-family="'Instrument Sans',sans-serif" font-size="12" fill="rgba(238,242,255,0.3)">10:18</text>
+
+      <circle cx="777" cy="508" r="5" fill="#F59E0B"/>
+      <text x="794" y="513" font-family="'Instrument Sans',sans-serif" font-size="14" fill="rgba(238,242,255,0.7)">Profit target 90% reached 🎯</text>
+      <text x="1140" y="513" font-family="'Instrument Sans',sans-serif" font-size="12" fill="rgba(238,242,255,0.3)">11:30</text>
+
+      <circle cx="777" cy="542" r="5" fill="#34D399"/>
+      <text x="794" y="547" font-family="'Instrument Sans',sans-serif" font-size="14" fill="rgba(238,242,255,0.7)">Weekly report sent to WhatsApp</text>
+      <text x="1140" y="547" font-family="'Instrument Sans',sans-serif" font-size="12" fill="rgba(238,242,255,0.3)">17:00</text>
+
+      <!-- Bottom of dashboard -->
+      <rect x="762" y="580" width="440" height="56" rx="12" fill="rgba(37,99,235,0.12)" stroke="rgba(37,99,235,0.2)" stroke-width="1"/>
+      <text x="800" y="606" font-family="'Instrument Sans',sans-serif" font-size="13" fill="rgba(238,242,255,0.5)">Powered by</text>
+      <text x="800" y="628" font-family="'Cabinet Grotesk',sans-serif" font-weight="900" font-size="20" fill="url(#t3accent)" letter-spacing="-.3">✈ CashPilot AI</text>
+      <text x="1000" y="606" font-family="'Instrument Sans',sans-serif" font-size="13" fill="rgba(238,242,255,0.35)">Available on</text>
+      <rect x="1000" y="612" width="100" height="24" rx="6" fill="rgba(37,211,102,0.15)" stroke="rgba(37,211,102,0.3)" stroke-width="1"/>
+      <text x="1014" y="629" font-family="'Cabinet Grotesk',sans-serif" font-weight="700" font-size="13" fill="#4ADE80">WhatsApp</text>
+
+      <!-- Floating badge top-right -->
+      <rect x="1100" y="0" width="180" height="50" rx="0" fill="url(#t3gold)"/>
+      <text x="1113" y="21" font-family="'Cabinet Grotesk',sans-serif" font-weight="900" font-size="14" fill="#0C0A06">FREE</text>
+      <text x="1113" y="40" font-family="'Cabinet Grotesk',sans-serif" font-weight="700" font-size="12" fill="rgba(12,10,6,0.7)">7-DAY TRIAL</text>
+
+      <!-- Stars -->
+      <circle cx="640" cy="30" r="2" fill="white" opacity=".3"/>
+      <circle cx="700" cy="680" r="1.5" fill="#60A5FA" opacity=".4"/>
+      <circle cx="50" cy="580" r="1.5" fill="white" opacity=".2"/>
+    </svg>
